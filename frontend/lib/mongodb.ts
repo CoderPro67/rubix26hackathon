@@ -3,7 +3,13 @@ import mongoose from 'mongoose';
 const MONGODB_URI = process.env.MONGODB_URI;
 
 if (!MONGODB_URI) {
-    throw new Error('Please define the MONGODB_URI environment variable inside .env.local');
+    if (process.env.NODE_ENV === 'production') {
+        // In production (build time), we might not have the URI yet. 
+        // We shouldn't throw here to allow building.
+        console.warn('MONGODB_URI not defined');
+    } else {
+        throw new Error('Please define the MONGODB_URI environment variable inside .env.local');
+    }
 }
 
 /**

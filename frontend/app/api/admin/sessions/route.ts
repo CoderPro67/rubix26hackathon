@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import connectDB from '@/lib/mongodb';
 import Session from '@/models/Session';
-import Violation from '@/models/Violation';
+// Violation import removed as it is not used directly in this simple fetch
 
 export const dynamic = 'force-dynamic';
 

@@ -2,9 +2,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Button } from '@/components/ui/button'; // Assuming we might want to use shadcn/ui later, but standard HTML for now is fine or simple div
-// Actually let's stick to standard Tailwind for speed unless user asked for specific lib.
-// User asked for "modern advanced ui".
+// Button import removed to fix build error
 
 export const Navbar = () => {
     return (

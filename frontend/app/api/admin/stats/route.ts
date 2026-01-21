@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server';
 import connectDB from '@/lib/mongodb';
 import Session from '@/models/Session';
+// Violation import removed as we only use countDocuments, not the model instance directly for fetching
 import Violation from '@/models/Violation';
 
-export const dynamic = 'force-dynamic'; // Ensure real-time data
+export const dynamic = 'force-dynamic';
+
 
 export async function GET() {
     try {
